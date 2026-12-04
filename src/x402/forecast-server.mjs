@@ -35,10 +35,13 @@ export function paymentRequirements() {
     scheme: "exact",
     network: NETWORK,
     amount: PRICE_MICRO_CCD,
-    asset: ASSET === "CCD" ? `${NETWORK}/slip44:919` : `${NETWORK}/plt:${ASSET}`,
+    // @x402/concordium convention (verified in the package source, Day 3):
+    // native CCD is signalled by asset "CCD"; a PLT is signalled by its bare
+    // token id (e.g. "EURR"). A CAIP-19 string is misread as a PLT id.
+    asset: ASSET === "CCD" ? "CCD" : ASSET,
     payTo: PAY_TO,
     maxTimeoutSeconds: 300,
-    extra: { feePayer: "__FACILITATOR_ACCOUNT__", sponsored: true },
+    extra: { feePayer: process.env.FACILITATOR_ACCOUNT ?? "__FACILITATOR_ACCOUNT__", sponsored: true },
   };
 }
 

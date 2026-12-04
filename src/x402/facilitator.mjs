@@ -6,29 +6,30 @@
 // Required env (testnet ONLY — keys live in a local .env, never in git):
 //   SPONSOR_ACCOUNT   Base58 testnet account that pays fees (funded via faucet)
 //   SPONSOR_KEY       Ed25519 private key hex for that account (wallet export)
-//   CONCORDIUM_GRPC   default https://grpc.testnet.concordium.com:20000
+//   CONCORDIUM_GRPC   default grpc.testnet.concordium.com:20000
 //
-// This module lazy-loads the SDK so unit tests and the badge-gate demo run
-// without any keys configured.
+// Fixed 4 Dec 2026: SDK v12's ConcordiumGRPCClient takes a transport, not
+// (host, port) — the old wiring threw "this._transport.mergeOptions is not a
+// function". The @x402/concordium helper toConcordiumFacilitatorSigner builds
+// its own node gRPC client from {host, port, useTls}, so we use it directly.
 
 export async function createFacilitator() {
   const { SPONSOR_ACCOUNT, SPONSOR_KEY } = process.env;
   if (!SPONSOR_ACCOUNT || !SPONSOR_KEY) {
     throw new Error("facilitator_not_configured: set SPONSOR_ACCOUNT and SPONSOR_KEY (testnet)");
   }
-  const [{ ExactConcordiumScheme }, sdk] = await Promise.all([
+  const [{ ExactConcordiumScheme }, root] = await Promise.all([
     import("@x402/concordium/exact/facilitator"),
-    import("@concordium/web-sdk"),
+    import("@x402/concordium"),
   ]);
-  const grpcUrl = process.env.CONCORDIUM_GRPC ?? "https://grpc.testnet.concordium.com:20000";
-  const { host, port } = new URL(grpcUrl);
-  const grpcClient = new sdk.ConcordiumGRPCClient(host, Number(port || 20000), undefined, {
-    timeout: 15000,
+  const grpc = process.env.CONCORDIUM_GRPC ?? "grpc.testnet.concordium.com:20000";
+  const [host, port] = root.parseGrpcUrl(grpc);
+  const facilitatorSigner = root.toConcordiumFacilitatorSigner(SPONSOR_ACCOUNT, SPONSOR_KEY, {
+    host,
+    port,
+    useTls: true,
+    network: "ccd:4221332d34e1694168c2a0c0b3fd0f27",
   });
-  const sponsorSigner = sdk.buildBasicAccountSigner(SPONSOR_KEY);
-  const facilitatorSigner = sdk.toConcordiumFacilitatorSigner
-    ? sdk.toConcordiumFacilitatorSigner(sdk.AccountAddress.fromBase58(SPONSOR_ACCOUNT), sponsorSigner, grpcClient)
-    : { accountAddress: sdk.AccountAddress.fromBase58(SPONSOR_ACCOUNT), signer: sponsorSigner, grpcClient };
   const scheme = new ExactConcordiumScheme({ signer: facilitatorSigner, requireFinalization: true });
 
   return {

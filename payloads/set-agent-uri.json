@@ -1,0 +1,60 @@
+{
+  "network": "testnet",
+  "contract_address": {
+    "index": 12802,
+    "subindex": 0
+  },
+  "receive_name": "CIS-8004.setAgentURI",
+  "parameter_json": {
+    "token_id": "bb06000000000000",
+    "agent_uri": {
+      "Some": [
+        "https://raw.githubusercontent.com/naomi448/listy-accountable-forecaster/main/agent-card/agent-card.json"
+      ]
+    },
+    "metadata_hash": {
+      "Some": [
+        [
+          96,
+          158,
+          120,
+          1,
+          188,
+          156,
+          196,
+          48,
+          173,
+          8,
+          235,
+          189,
+          146,
+          86,
+          16,
+          65,
+          88,
+          203,
+          135,
+          213,
+          163,
+          60,
+          227,
+          9,
+          182,
+          83,
+          255,
+          224,
+          32,
+          187,
+          106,
+          49
+        ]
+      ]
+    }
+  },
+  "parameter_hex": "08bb06000000000000016700000068747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f6e616f6d693434382f6c697374792d6163636f756e7461626c652d666f72656361737465722f6d61696e2f6167656e742d636172642f6167656e742d636172642e6a736f6e01609e7801bc9cc430ad08ebbd9256104158cb87d5a33ce309b653ffe020bb6a31",
+  "suggested_energy": 30000,
+  "sender": "4RNVhxZyU8PNuDWbpHFVYdAgWUSgbSqAQuwZkj4oSgtypxS5kB",
+  "notes": [
+    "token_id is encoded in CIS-2 TokenIdU64 form: [0x08][8 LE bytes] (9 bytes total). See CIS-8004 v1.1 §4.2.1."
+  ]
+}

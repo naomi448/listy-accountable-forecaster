@@ -1,3 +1,6 @@
 node_modules/
 audit-trail.jsonl
 .env
+node_modules/
+local.env
+*.key
