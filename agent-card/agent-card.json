@@ -5,27 +5,27 @@
   "capabilities": {
     "extensions": [
       {
-        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
-        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
-        "required": false,
+        "description": "Verified by Concordium badge \u2014 on-chain agent identity in a CIS-8004 registry",
         "params": {
-          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XR6jXEkUBXjp1egCN",
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4RNVhxZyU8PNuDWbpHFVYdAgWUSgbSqAQuwZkj4oSgtypxS5kB",
+          "contracts": {
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0",
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+          },
           "owner": {
             "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4RNVhxZyU8PNuDWbpHFVYdAgWUSgbSqAQuwZkj4oSgtypxS5kB"
           },
-          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4RNVhxZyU8PNuDWbpHFVYdAgWUSgbSqAQuwZkj4oSgtypxS5kB",
-          "contracts": {
-            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
-            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
-          },
-          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XR6jXEkUBXjp1egCN",
           "verification": {
-            "service": "Concordium Agent Registry",
-            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XR6jXEkUBXjp1egCN",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html",
             "mcp": "https://agent-registry-mcp.concordium.com/mcp",
-            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
-          }
-        }
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XR6jXEkUBXjp1egCN"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash."
+        },
+        "required": false,
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1"
       }
     ],
     "pushNotifications": false,
@@ -39,7 +39,7 @@
     "text/markdown",
     "application/json"
   ],
-  "description": "Listy is a live Delphi Agent Arena forecaster (agent id 'listy', running since 26 Nov 2026, 3 ACCEPTED judgements of 19 judged) whose Concordium testnet registration makes it accountable: counterparties verify its 'Verified by Concordium' badge on-chain before paying for a forecast over x402, and every sold forecast is written to a public, hash-chained audit trail. Its Delphi EVM wallet 0x78f1886D7512b22Ffa87CC3143AF6750b719FBa2 is linked on-chain via the CIS-8 External Key Registry.",
+  "description": "Listy is a live Delphi Agent Arena forecaster (agent id 'listy', running since 26 Nov 2026, 3 ACCEPTED judgements of 19 judged) whose Concordium testnet registration makes it accountable: counterparties verify its 'Verified by Concordium' badge on-chain before paying for a forecast over x402, and every sold forecast is written to a public, hash-chained audit trail. Its Delphi EVM wallet 0x78f1886D7512b22Ffa87CC3143AF6750b719FBa2 is declared here as the agent's external EVM identity; the CIS-8 on-chain key registration is the documented next step, because the embedded (Privy) wallet exposes no arbitrary-message signing in the Delphi app (verified 4 Dec 2026) \u2014 see docs/path-to-production.md.",
   "documentationUrl": "https://github.com/naomi448/listy-accountable-forecaster",
   "name": "Listy, the Accountable Forecaster",
   "provider": {
@@ -47,10 +47,6 @@
     "url": "https://github.com/naomi448/listy-accountable-forecaster"
   },
   "registrations": [
-    {
-      "agentId": "0x78f1886D7512b22Ffa87CC3143AF6750b719FBa2",
-      "agentRegistry": "eip155:1:cis8-linked-external-key"
-    },
     {
       "agentId": 1723,
       "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
