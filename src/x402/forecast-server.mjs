@@ -97,7 +97,7 @@ export function createApp({ auditPath = "audit-trail.jsonl", verifyPayment } = {
       actor_badge: badge,
       detail: { amount: PRICE_MICRO_CCD, asset: ASSET, tx: settled.tx ?? null },
       explorer_links: settled.tx
-        ? [`https://testnet.ccdscan.io/transaction/${settled.tx}`]
+        ? [`https://ccdexplorer.io/testnet/transaction/${settled.tx}`]
         : [],
     });
     return res.json({ forecast, audit_seq: rec.seq, audit_hash: rec.record_hash });

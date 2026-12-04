@@ -21,7 +21,7 @@ registry's MCP/badge-check service — an unverified or revoked counterparty is 
 fees: in the live testnet run, a buyer paid exactly 0.5 CCD and zero gas while the
 facilitator-sponsor paid the network fee, and the payment settled on-chain
 (tx 04d8fb1f5bb9cd2ba561f585e7d0b8b6ac6977cc2ec843ebca440efe5b3a13ac,
-https://testnet.ccdscan.io/transaction/04d8fb1f5bb9cd2ba561f585e7d0b8b6ac6977cc2ec843ebca440efe5b3a13ac).
+https://ccdexplorer.io/testnet/transaction/04d8fb1f5bb9cd2ba561f585e7d0b8b6ac6977cc2ec843ebca440efe5b3a13ac).
 Every sale and refusal is written to a public, hash-chained audit trail with explorer
 links, in the spirit of EU AI Act Article 12 record-keeping.
 
@@ -52,5 +52,5 @@ Registered under the programme's late-apply policy (registration completed
 - Repo publik: https://github.com/naomi448/listy-accountable-forecaster
 - Agent Card: https://raw.githubusercontent.com/naomi448/listy-accountable-forecaster/main/agent-card/agent-card.json
 - Badge check resmi: https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XR6jXEkUBXjp1egCN
-- Tx settlement x402: https://testnet.ccdscan.io/transaction/04d8fb1f5bb9cd2ba561f585e7d0b8b6ac6977cc2ec843ebca440efe5b3a13ac
+- Tx settlement x402: https://ccdexplorer.io/testnet/transaction/04d8fb1f5bb9cd2ba561f585e7d0b8b6ac6977cc2ec843ebca440efe5b3a13ac
 - Video demo (≤3 menit): __VIDEO_URL__ (diisi setelah Yan merekam)
