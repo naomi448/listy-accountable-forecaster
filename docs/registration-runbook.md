@@ -120,3 +120,7 @@ CIS-8 ditandai menyusul di submisi, bukan digantikan klaim palsu.
 - Honesty fix required a re-pin (new card sha256 75b33e08…). The Chrome extension's confirmation prompt wedged (stale pending request; nonce stayed 4, nothing sent). Yan imported the wallet into Edge (his own seed, never shared) and the pin went through immediately.
 - Independent verification: badge-check badge_valid: true, ALL checks pass, issues: []; verify_agent_card match: true; on-chain hash 75b33e08… == served card. The live card now declares the EVM wallet honestly (CIS-8 = documented next step, not a claim).
 - Remaining: Day 5 only — demo video (Yan records) + Encode fields + submit click by Yan, target Tue 9 Dec evening WIB.
+
+## Live state update 10 (4 Des 14:45 WIB) — VIDEO DEMO SELESAI ✓
+- Yan recorded the full demo in one take (~1:48, under the 3:00 cap): Delphi standings (listy, 19 attempts, 3 accepted) → badge-check (badge_valid: true) → agent card (honest CIS-8 text visible) → audit trail before (seq 0-3) → live run during the pause (seq 4 refusal + seq 5 sale, tx 30ba8f11ac175f11656ecc2bba9df9bfcfbaa0a178a7ea7bc033b1271b8b0583) → audit trail after (6 records) → CCDExplorer tx page (Sponsored, Success) → path-to-production (English).
+- Builder reviewed the uploaded video frame-by-frame: all six segments present and legible; take accepted, no re-record needed. Remaining: Yan uploads to YouTube (unlisted OK) and shares the link; then Encode fields + submit (target Tue 9 Dec evening WIB).
