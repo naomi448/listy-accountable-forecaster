@@ -115,3 +115,8 @@ CIS-8 ditandai menyusul di submisi, bukan digantikan klaim palsu.
 - Keys arrived as ONE uploaded text file (never chat text); builder verified each key against the on-chain credential verify key (both matched), wrote local.env (mode 600, gitignored), and shredded the upload.
 - Bug found live: @x402/concordium signals native CCD with asset "CCD" (a CAIP-19 string is misread as a PLT id and crashes the client) — forecast-server fixed accordingly.
 - LIVE RUN: buyer -> 402 -> signed payload -> HTTP 200, forecast served, audit seq 2. Settlement tx 04d8fb1f5bb9cd2ba561f585e7d0b8b6ac6977cc2ec843ebca440efe5b3a13ac. Balance proof: buyer 20,000 -> 19,999.5 CCD (paid exactly 0.5, zero gas), sponsor paid the fee (20,000 -> 19,994.721233), payTo (Yan main) +0.5 CCD exactly (19,954.578501 -> 19,955.078501).
+
+## Live state update 9 (4 Des 14:07 WIB) — RE-PIN SELESAI, BADGE VALID DENGAN KARTU JUJUR ✓
+- Honesty fix required a re-pin (new card sha256 75b33e08…). The Chrome extension's confirmation prompt wedged (stale pending request; nonce stayed 4, nothing sent). Yan imported the wallet into Edge (his own seed, never shared) and the pin went through immediately.
+- Independent verification: badge-check badge_valid: true, ALL checks pass, issues: []; verify_agent_card match: true; on-chain hash 75b33e08… == served card. The live card now declares the EVM wallet honestly (CIS-8 = documented next step, not a claim).
+- Remaining: Day 5 only — demo video (Yan records) + Encode fields + submit click by Yan, target Tue 9 Dec evening WIB.
