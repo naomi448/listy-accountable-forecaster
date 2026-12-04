@@ -1,0 +1,60 @@
+{
+  "network": "testnet",
+  "contract_address": {
+    "index": 12802,
+    "subindex": 0
+  },
+  "receive_name": "CIS-8004.register",
+  "parameter_json": {
+    "agent_uri": {
+      "Some": [
+        "https://raw.githubusercontent.com/naomi448/listy-accountable-forecaster/main/agent-card/agent-card.json"
+      ]
+    },
+    "metadata_hash": {
+      "Some": [
+        [
+          169,
+          23,
+          2,
+          150,
+          128,
+          53,
+          119,
+          72,
+          18,
+          206,
+          59,
+          13,
+          148,
+          146,
+          85,
+          6,
+          16,
+          113,
+          248,
+          186,
+          213,
+          53,
+          42,
+          168,
+          152,
+          46,
+          200,
+          29,
+          203,
+          32,
+          152,
+          199
+        ]
+      ]
+    },
+    "external_reference": {
+      "None": []
+    },
+    "initial_metadata": []
+  },
+  "parameter_hex": "016700000068747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f6e616f6d693434382f6c697374792d6163636f756e7461626c652d666f72656361737465722f6d61696e2f6167656e742d636172642f6167656e742d636172642e6a736f6e01a91702968035774812ce3b0d949255061071f8bad5352aa8982ec81dcb2098c70000000000",
+  "suggested_energy": 30000,
+  "sender": "4RNVhxZyU8PNuDWbpHFVYdAgWUSgbSqAQuwZkj4oSgtypxS5kB"
+}

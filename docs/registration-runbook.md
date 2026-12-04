@@ -79,3 +79,8 @@ CIS-8 ditandai menyusul di submisi, bukan digantikan klaim palsu.
 - Yan testnet account: `4RNVhxZyU8PNuDWbpHFVYdAgWUSgbSqAQuwZkj4oSgtypxS5kB` — verified on-chain via wallet-proxy: account index 20273, balance 20,000 CCD (faucet done), nonce 1.
 - Agent Card v1 built with owner + card-url + repo-url (naomi448/listy-accountable-forecaster): sha256 `a91702968035774812ce3b0d949255061071f8bad5352aa8982ec81dcb2098c7`. Token placeholders remain (filled after mint).
 - Next blocker: Yan creates the empty public repo, builder pushes, card goes live at its raw URL, then build_register.
+
+## Live state update (4 Dec 11:38 WIB)
+- Token scope fixed by Yan; repo published via Git Data API: main = 8e4f203f (21 files). Raw card live, sha256 of hosted bytes == a9170296…c8c7 ✓.
+- build_register payload built (payloads/register.json): CIS-8004.register @12802,0, energy 30000, sender = Yan's account.
+- Signing route: official app https://agent-registry.concordium.com (Developer view → Connect Wallet testnet → Register). Yan screenshots the form before submitting; builder dictates exact fields. Fallback if the app cannot take our URI+hash: custom GitHub Pages signing page using the wallet API with parameter_hex.
