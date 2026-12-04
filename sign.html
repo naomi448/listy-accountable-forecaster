@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listy — Sign setAgentURI (Concordium testnet)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  button { font-size: 1rem; padding: .6rem 1.2rem; border-radius: .5rem; border: 0; cursor: pointer; }
+  #connectBtn { background: #e8e8e8; }
+  #sendBtn { background: #2b5cff; color: #fff; }
+  #sendBtn:disabled { background: #9db4e8; cursor: not-allowed; }
+  code { word-break: break-all; background: #f2f2f2; padding: .1rem .3rem; border-radius: .3rem; }
+  .warn { background: #ffe9e9; border: 1px solid #d66; padding: .6rem; border-radius: .5rem; display: none; }
+  .box { background: #f7f7f7; border: 1px solid #ddd; border-radius: .5rem; padding: .8rem; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<h1>Listy — pin the badge Agent Card hash</h1>
+<p>This page submits <strong>one</strong> Concordium <strong>testnet</strong> transaction from your
+wallet: <code>CIS-8004.setAgentURI</code> on contract <code>12802,0</code> for agent token
+<strong>1723</strong>, pointing at the badge version of Listy's Agent Card
+(SHA-256 <code>609e7801…6a31</code>). Amount: 0 CCD. The transaction was built by the official
+Concordium Agent Registry MCP; this page only asks your wallet to sign it.</p>
+
+<div class="box">
+  <p><button id="connectBtn">1 · Connect Concordium Wallet</button></p>
+  <p>Connected account: <code id="account">(not connected)</code></p>
+  <p class="warn" id="accountWarn">This is NOT the expected account
+  <code>4RNVhxZyU8PNuDWbpHFVYdAgWUSgbSqAQuwZkj4oSgtypxS5kB</code>. Switch account in the wallet first.</p>
+  <p><button id="sendBtn" disabled>2 · Sign &amp; Submit setAgentURI</button></p>
+  <p id="status"></p>
+  <p><code id="txhash"></code> <a id="txlink" href="#" target="_blank" rel="noopener" style="display:none">View on CCDScan testnet</a></p>
+</div>
+
+<p>After submitting, tell Muse the transaction hash (or just say “done”) — verification runs
+against the official badge-check endpoint.</p>
+<script type="module" src="./sign.bundle.js"></script>
+</body>
+</html>
